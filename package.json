@@ -1,0 +1,16 @@
+{
+  "name": "threat-intel-dashboard",
+  "version": "1.0.0",
+  "description": "Threat Intelligence Indicator Analysis Dashboard - IP/URL/Hash reputation checker with classification and alerting",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^4.19.2",
+    "express-session": "^1.19.0"
+  }
+}

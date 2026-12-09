@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Threat Intel Dashboard</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="login-screen" class="login-screen">
+    <form id="login-form" class="login-card">
+      <div class="brand" style="justify-content:center;margin-bottom:6px;">
+        <span class="brand-mark">&#128737;</span>
+        <span class="brand-name">Threat Intel Dashboard</span>
+      </div>
+      <p class="hint" style="text-align:center;margin-bottom:18px;">Sign in to analyze indicators</p>
+      <input id="login-username" type="text" placeholder="Username" autocomplete="username" />
+      <input id="login-password" type="password" placeholder="Password" autocomplete="current-password" />
+      <button type="submit" id="login-submit">Log in</button>
+      <button type="button" id="register-toggle" class="ghost-btn" style="margin-top:8px;">Create an account instead</button>
+      <p class="hint" style="text-align:center;margin-top:14px;">Demo account — username: <b>demo</b> / password: <b>demo1234</b></p>
+      <p class="error-box" id="login-error"></p>
+    </form>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <div class="app hidden" id="app-root">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">&#128737;</span>
+        <span class="brand-name">Threat Intel Dashboard</span>
+      </div>
+      <nav class="tabs" id="tabs">
+        <button class="tab active" data-view="dashboard">Dashboard</button>
+        <button class="tab" data-view="analyze">Analyze</button>
+        <button class="tab" data-view="history">History</button>
+      </nav>
+      <div class="user-box">
+        <span id="current-username" class="current-username"></span>
+        <button id="logout-btn" class="ghost-btn">Log out</button>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- DASHBOARD -->
+      <section id="view-dashboard" class="view active">
+        <div class="stat-grid" id="stat-grid"></div>
+
+        <div class="panel-grid">
+          <div class="panel">
+            <h2>Severity breakdown</h2>
+            <div id="donut-chart" class="chart-wrap"></div>
+          </div>
+          <div class="panel">
+            <h2>Scans — last 7 days</h2>
+            <div id="bar-chart" class="chart-wrap"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Recent alerts</h2>
+          <div id="alerts-list" class="alerts-list"></div>
+        </div>
+      </section>
+
+      <!-- ANALYZE -->
+      <section id="view-analyze" class="view">
+        <div class="panel analyze-panel">
+          <h2>Analyze an indicator</h2>
+          <div class="indicator-type" id="indicator-type">
+            <button class="type-btn active" data-type="ip">IP Address</button>
+            <button class="type-btn" data-type="url">URL</button>
+            <button class="type-btn" data-type="hash">File Hash</button>
+          </div>
+          <form id="analyze-form" class="analyze-form">
+            <input id="indicator-input" type="text" placeholder="e.g. 185.220.101.45" autocomplete="off" />
+            <button type="submit" id="analyze-submit">Analyze</button>
+          </form>
+          <p class="hint" id="indicator-hint">Enter an IPv4 address, e.g. 185.220.101.45</p>
+
+          <div id="result-card" class="result-card hidden"></div>
+        </div>
+      </section>
+
+      <!-- HISTORY -->
+      <section id="view-history" class="view">
+        <div class="panel">
+          <div class="history-controls">
+            <input id="history-search" type="text" placeholder="Search indicator value..." />
+            <select id="history-type">
+              <option value="">All types</option>
+              <option value="ip">IP</option>
+              <option value="url">URL</option>
+              <option value="hash">Hash</option>
+            </select>
+            <select id="history-severity">
+              <option value="">All severities</option>
+              <option value="safe">Safe</option>
+              <option value="suspicious">Suspicious</option>
+              <option value="malicious">Malicious</option>
+            </select>
+            <button id="history-seed" class="ghost-btn">Seed demo history</button>
+            <button id="history-clear" class="ghost-btn">Clear history</button>
+          </div>
+          <p class="hint" id="seed-status"></p>
+          <div class="table-wrap">
+            <table id="history-table">
+              <thead>
+                <tr><th>Time</th><th>Type</th><th>Indicator</th><th>Score</th><th>Severity</th></tr>
+              </thead>
+              <tbody id="history-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
