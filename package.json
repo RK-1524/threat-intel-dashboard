@@ -4,6 +4,9 @@
   "description": "Threat Intelligence Indicator Analysis Dashboard - IP/URL/Hash reputation checker with classification and alerting",
   "main": "server.js",
   "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js"
